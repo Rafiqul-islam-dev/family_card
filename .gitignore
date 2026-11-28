@@ -1,11 +1,10 @@
 node_modules
-dist
 # Personal data of real individuals - never commit these to a public repository
 *.pdf
-src/data/familyCards.json
 scripts/transcription.tsv
 docs/verification-stats.json
 test-output
 # Tests that contain real names / application IDs from the data set
 tests/search.test.mjs
 tests/e2e/browser.e2e.mjs
+config.bat

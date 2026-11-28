@@ -9,6 +9,8 @@ import DownloadButtons from "../components/DownloadButtons.jsx";
 import { computeStats, searchRecords, uniqueSorted, MATCH } from "../utils/search.js";
 import { toBengaliDigits } from "../utils/normalizeBengali.js";
 
+const dataFiles = import.meta.glob("../data/familyCards.json");
+
 export default function Home() {
   const [records, setRecords] = useState(null);
   const [meta, setMeta] = useState(null);
@@ -26,7 +28,9 @@ export default function Home() {
   // Data is loaded lazily from the local JSON file (no network request to any API).
   useEffect(() => {
     let alive = true;
-    Promise.all([import("../data/familyCards.json"), import("../data/meta.json")])
+    // import.meta.glob keeps the build working even when the (git-ignored) data file is absent.
+    const loadData = dataFiles["../data/familyCards.json"];
+    Promise.all([loadData ? loadData() : Promise.reject(new Error("familyCards.json missing")), import("../data/meta.json")])
       .then(([d, m]) => {
         if (!Array.isArray(d.default)) throw new Error("invalid data");
         if (alive) {
